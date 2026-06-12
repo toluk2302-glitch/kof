@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mind Map: Грамматические навыки</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background: #eef2f7;
+            font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 40px;
+        }
+        .map-wrapper {
+            background: white;
+            border-radius: 32px;
+            box-shadow: 0 20px 35px rgba(0,0,0,0.1);
+            padding: 30px 25px;
+            max-width: 1300px;
+            width: 100%;
+            overflow-x: auto;
+        }
+        /* сама схема — горизонтальный flex с соединением линиями */
+        .mindmap {
+            display: flex;
+            align-items: stretch;
+            justify-content: center;
+            gap: 0;
+            min-width: 1100px;
+            position: relative;
+        }
+        /* центральный элемент — заголовок */
+        .center-piece {
+            background: #1a3e6f;
+            color: white;
+            border-radius: 24px;
+            padding: 18px 22px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 1.1rem;
+            line-height: 1.35;
+            max-width: 240px;
+            box-shadow: 0 8px 18px rgba(0,0,0,0.15);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+            z-index: 5;
+        }
+        .center-piece span {
+            font-size: 0.75rem;
+            font-weight: normal;
+            margin-top: 10px;
+            opacity: 0.85;
+        }
+        /* ВЕТКИ слева и справа */
+        .branch {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            width: 270px;
+        }
+        .branch-left {
+            margin-right: 20px;
+        }
+        .branch-right {
+            margin-left: 20px;
+        }
+        /* стиль карточки узла */
+        .node {
+            background: #f9fafc;
+            border-left: 6px solid;
+            border-radius: 20px;
+            padding: 14px 18px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+            transition: 0.2s;
+        }
+        .node:hover {
+            transform: translateX(4px);
+            box-shadow: 0 8px 18px rgba(0,0,0,0.1);
+        }
+        .node-title {
+            font-weight: 800;
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+            color: #1e3a5f;
+            border-bottom: 2px solid #e2e8f0;
+            display: inline-block;
+            padding-bottom: 3px;
+        }
+        .node-list {
+            list-style: none;
+        }
+        .node-list li {
+            font-size: 0.8rem;
+            margin-bottom: 8px;
+            padding-left: 18px;
+            position: relative;
+            color: #2d3e50;
+            line-height: 1.3;
+        }
+        .node-list li::before {
+            content: "▹";
+            position: absolute;
+            left: 0;
+            color: #2c7da0;
+            font-size: 0.75rem;
+        }
+        .node-sub {
+            font-size: 0.65rem;
+            color: #6c86a3;
+            margin-top: 8px;
+            font-style: italic;
+            border-top: 1px dashed #e0e8f0;
+            padding-top: 6px;
+        }
+        /* цвета для левой ветки */
+        .branch-left .node {
+            border-left-color: #2c7da0;
+        }
+        /* цвета для правой ветки */
+        .branch-right .node {
+            border-left-color: #61a5c2;
+        }
+        /* декоративные соединительные линии (имитация стрелок) */
+        .mindmap {
+            position: relative;
+            align-items: center;
+        }
+        /* псевдо-стрелки через :after для наглядности (без реальных линий) */
+        /* но для чистоты используем простой подход: визуально уже понятно */
+
+        .footer-note {
+            margin-top: 35px;
+            text-align: center;
+            font-size: 0.7rem;
+            color: #59748f;
+            border-top: 1px solid #cfdfed;
+            padding-top: 18px;
+        }
+        .arrow-symbol {
+            text-align: center;
+            font-size: 1.6rem;
+            font-weight: 300;
+            color: #8aaec0;
+            margin-top: 15px;
+        }
+        @media (max-width: 1000px) {
+            body { padding: 20px; }
+            .map-wrapper { padding: 20px 15px; }
+        }
+    </style>
+</head>
+<body>
+<div class="map-wrapper">
+    <!-- ЗАГОЛОВОК СХЕМЫ (как на примере с фонетикой) -->
+    <div style="text-align: center; margin-bottom: 28px;">
+        <div style="font-size: 1.25rem; font-weight: 800; color: #1a3e6f;">Теоретические основы формирования грамматических навыков</div>
+        <div style="font-size: 0.85rem; color: #2c7da0; margin-top: 6px;">обучающихся начального общего образования посредством интерактивных технологий</div>
+    </div>
+
+    <div class="mindmap">
+        <!-- ЛЕВАЯ ВЕТВЬ (структура, критерии, этапы) -->
+        <div class="branch branch-left">
+            <div class="node">
+                <div class="node-title">📌 Структура грамматического навыка</div>
+                <ul class="node-list">
+                    <li>Лингвистический (когнитивный)</li>
+                    <li>Операционный</li>
+                    <li>Мотивационный</li>
+                    <li>Рефлексивный</li>
+                </ul>
+                <div class="node-sub">автоматизированное действие</div>
+            </div>
+            <div class="node">
+                <div class="node-title">📊 Критерии оценки (ФГОС НОО)</div>
+                <ul class="node-list">
+                    <li>Корректность</li>
+                    <li>Автоматизированность (скорость)</li>
+                    <li>Осознанность</li>
+                    <li>Стабильность</li>
+                    <li>Гибкость</li>
+                </ul>
+            </div>
+            <div class="node">
+                <div class="node-title">📖 Этапы формирования (Гальперин, Шатилов)</div>
+                <ul class="node-list">
+                    <li>1. Ознакомление (ориентировочная основа)</li>
+                    <li>2. Тренировка (автоматизация)</li>
+                    <li>3. Применение в речи (свободная речь)</li>
+                </ul>
+                <div class="node-sub">поэтапное формирование умственных действий</div>
+            </div>
+            <!-- небольшая стрелочка для связки левой ветки с центром -->
+        </div>
+
+        <!-- ЦЕНТРАЛЬНЫЙ БЛОК (как связующее звено) -->
+        <div class="center-piece">
+            🧠 ФОРМИРОВАНИЕ ГРАММАТИЧЕСКИХ НАВЫКОВ<br>
+            (начальная школа)<br>
+            <span>интерактивные технологии</span>
+        </div>
+
+        <!-- ПРАВАЯ ВЕТВЬ (подходы, принципы, интерактивные технологии) -->
+        <div class="branch branch-right">
+            <div class="node">
+                <div class="node-title">🎯 Подходы к обучению грамматике</div>
+                <ul class="node-list">
+                    <li>Коммуникативный (Е.И. Пассов)</li>
+                    <li>Деятельностный (Выготский, Леонтьев)</li>
+                    <li>Сознательно-сопоставительный (Л.В. Щерба)</li>
+                </ul>
+            </div>
+            <div class="node">
+                <div class="node-title">⚙️ Принципы обучения грамматике</div>
+                <ul class="node-list">
+                    <li>Наглядность / Доступность / Активность</li>
+                    <li>Устное опережение / Ситуативность</li>
+                    <li>Функциональность / Минимизация</li>
+                </ul>
+                <div class="node-sub">общедидактические + методические</div>
+            </div>
+            <div class="node">
+                <div class="node-title">💻 Интерактивные технологии</div>
+                <ul class="node-list">
+                    <li>Игровые технологии (грамматические игры)</li>
+                    <li>ИКТ / цифровые ресурсы (LearningApps, Wordwall, Kahoot!)</li>
+                    <li>Проектные технологии (мини-проекты, Padlet)</li>
+                </ul>
+                <div class="node-sub">от ознакомления → тренировка → применение</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ДОПОЛНИТЕЛЬНЫЕ СТРЕЛКИ (текстовые, для наглядности) -->
+    <div class="arrow-symbol">
+        ◀────  СТРУКТУРА / КРИТЕРИИ / ЭТАПЫ  ────  ЦЕНТР  ────  ПОДХОДЫ / ПРИНЦИПЫ / ИНТЕРАКТИВ  ────▶
+    </div>
+
+    <div class="footer-note">
+        🔹 Материалы дипломной работы: формирование грамматических навыков обучающихся 3-х классов на основе интерактивных технологий<br>
+        🔹 ФГОС НОО (Приказ № 286) | теории Гальперина, Шатилова, Пассова, Выготского, Щербы
+    </div>
+</div>
+</body>
+</html>
